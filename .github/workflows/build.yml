@@ -6,6 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: w/k.jks
+          key: ks-v1
       - name: Dong goi APK
         run: |
           BT=$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
@@ -49,18 +53,21 @@ jobs:
                   return true;
                 }
               });
+              v.setBackgroundColor(0xFF14101C);
+              getWindow().setStatusBarColor(0xFF14101C);
+              getWindow().setNavigationBarColor(0xFF14101C);
               setContentView(v);
               v.loadUrl("file:///android_asset/index.html");
             }
           }
           X
           $BT/aapt2 compile --dir w/res -o w/res.zip
-          $BT/aapt2 link -o w/u.apk -I $JAR --manifest w/AndroidManifest.xml -A w/assets --min-sdk-version 24 --target-sdk-version 34 --version-code 1 --version-name 1.0 w/res.zip
+          $BT/aapt2 link -o w/u.apk -I $JAR --manifest w/AndroidManifest.xml -A w/assets --min-sdk-version 24 --target-sdk-version 34 --version-code ${{ github.run_number }} --version-name 1.0 w/res.zip
           javac -encoding utf-8 --release 8 -classpath $JAR -d w/cls w/src/MainActivity.java
           $BT/d8 --min-api 24 --lib $JAR --output w/dex $(find w/cls -name '*.class')
           zip -j w/u.apk w/dex/classes.dex
           $BT/zipalign -f 4 w/u.apk w/a.apk
-          keytool -genkeypair -keystore w/k.jks -storepass 123456 -keypass 123456 -alias k -keyalg RSA -validity 10000 -dname CN=App
+          [ -f w/k.jks ] || keytool -genkeypair -keystore w/k.jks -storepass 123456 -keypass 123456 -alias k -keyalg RSA -validity 10000 -dname CN=App
           $BT/apksigner sign --ks w/k.jks --ks-pass pass:123456 --out SERVER_VIP_BLOX_FRUITS.apk w/a.apk
       - uses: actions/upload-artifact@v4
         with:
