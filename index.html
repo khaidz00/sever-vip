@@ -33,7 +33,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 <div class="row"><button id="keep">Huỷ</button><button id="yes" class="play">Xác nhận</button></div></dialog><script>
 const $=i=>document.getElementById(i);
 $('u').value='';
-const say=t=>$('msg').textContent=t;
+let tm;const say=t=>{clearTimeout(tm);$('msg').textContent=t;if(t)tm=setTimeout(()=>$('msg').textContent='',3000)};
 function parse(raw){
  let u;raw=raw.trim();
  if(raw&&!/^https?:/i.test(raw))raw='https://'+raw;
