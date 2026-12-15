@@ -19,7 +19,7 @@ jobs:
           grep -o 'data:image/jpeg;base64,[^"]*' index.html | head -1 | cut -d, -f2 | base64 -d > w/res/drawable/icon.jpg
           cat > w/AndroidManifest.xml <<'X'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.servervip.bloxfruits">
-            <application android:label="SERVER VIP BLOX FRUITS" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar">
+            <application android:label="SERVER VIP ROBLOX" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
                   <action android:name="android.intent.action.MAIN"/>
@@ -68,8 +68,8 @@ jobs:
           zip -j w/u.apk w/dex/classes.dex
           $BT/zipalign -f 4 w/u.apk w/a.apk
           [ -f w/k.jks ] || keytool -genkeypair -keystore w/k.jks -storepass 123456 -keypass 123456 -alias k -keyalg RSA -validity 10000 -dname CN=App
-          $BT/apksigner sign --ks w/k.jks --ks-pass pass:123456 --out SERVER_VIP_BLOX_FRUITS.apk w/a.apk
+          $BT/apksigner sign --ks w/k.jks --ks-pass pass:123456 --out SERVER_VIP_ROBLOX.apk w/a.apk
       - uses: actions/upload-artifact@v4
         with:
           name: APK
-          path: SERVER_VIP_BLOX_FRUITS.apk
+          path: SERVER_VIP_ROBLOX.apk
