@@ -48,13 +48,18 @@ jobs:
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest r) {
                   Uri u = r.getUrl();
-                  if ("file".equals(u.getScheme())) return false;
+                  String sc = u.getScheme();
+                  if ("file".equals(sc)) return false;
                   try {
-                    Intent i = "intent".equals(u.getScheme()) ? Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME) : new Intent(Intent.ACTION_VIEW, u);
-                    String pk = i.getPackage();
-                    if ("intent".equals(u.getScheme()) && (pk == null || !pk.startsWith("com.roblox.client"))) return true;
-                    i.setComponent(null); i.setSelector(null);
-                    startActivity(i);
+                    if ("intent".equals(sc)) {
+                      Intent i = Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME);
+                      String pk = i.getPackage();
+                      if (pk == null || !pk.startsWith("com.roblox.client")) return true;
+                      i.setComponent(null); i.setSelector(null);
+                      startActivity(i);
+                    } else if ("roblox".equals(sc)) {
+                      startActivity(Intent.createChooser(new Intent(Intent.ACTION_VIEW, u), "Chọn Roblox để mở"));
+                    }
                   }
                   catch (Exception e) { Toast.makeText(MainActivity.this, "Chưa cài Roblox", Toast.LENGTH_SHORT).show(); }
                   return true;
