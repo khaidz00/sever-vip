@@ -171,7 +171,7 @@ $('paste').innerHTML=IC(PASTE);$('clear').innerHTML=IC(CLOSE);
 $('keepthis').innerHTML=IC(SAVE)+' Lưu server này';$('save').innerHTML=IC(SAVE)+' Lưu lại';
 $('clear').onclick=()=>{$('u').value='';say('')};
 $('paste').onclick=async()=>{
- try{const t=(await navigator.clipboard.readText()).trim();if(!t)return say('Chưa có gì để dán');$('u').value=t;say('Đã dán')}
+ try{const t=(window.AndroidClip?AndroidClip.paste():await navigator.clipboard.readText()).trim();if(!t)return say('Chưa có gì để dán');$('u').value=t;say('Đã dán')}
  catch(e){$('u').focus();say('Máy chặn dán tự động, hãy giữ vào ô link rồi chọn Dán')}
 };
 draw();drawSeg();
